@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+    <div class="card-header bg-info text-white">
+        Announcements
+        <a href="{% url 'announcement_add' %}" class="btn btn-light btn-sm float-end">Add Announcement</a>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for item in data %}
+            <tr>
+                <td>{{ item.title }}</td>
+                <td>
+                    {% if item.is_active %}
+                        Active
+                    {% else %}
+                        Hidden
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/announcement/delete/{{ item.id }}/" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No Announcements</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+{% endblock %}

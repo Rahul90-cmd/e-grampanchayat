@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Citizen Registration</title>
+</head>
+<body>
+    <h2>Citizen Registration</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Full Name:</label><br>
+        <input type="text" name="full_name"><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email"><br><br>
+
+        <label>Mobile:</label><br>
+        <input type="text" name="mobile"><br><br>
+
+        <label>Address:</label><br>
+        <textarea name="address"></textarea><br><br>
+
+        <label>Password:</label><br>
+        <input type="password" name="password"><br><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+</body>
+</html>

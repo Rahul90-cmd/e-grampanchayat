@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="mb-4">Village Report</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h5>Total Citizens</h5>
+            <h2>{{ total }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h5>Total Males</h5>
+            <h2>{{ males }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h5>Total Females</h5>
+            <h2>{{ females }}</h2>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

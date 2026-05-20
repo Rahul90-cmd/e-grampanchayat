@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ग्रामपंचायत पोर्टल </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .top-bar {
+            background: #0d6efd;
+            color: white;
+            padding: 6px 0;
+            font-size: 14px;
+        }
+
+        .header-section {
+            background: white;
+            padding: 20px 0;
+            border-bottom: 4px solid #198754;
+        }
+
+        .navbar-custom {
+            background: #198754;
+        }
+
+        .navbar-custom .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        .marquee-bar {
+            background: #dc3545;
+            color: white;
+            padding: 8px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            border-left: 5px solid #0d6efd;
+            padding-left: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #212529;
+            color: white;
+            padding: 20px 0;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔵 Top Contact Bar -->
+<div class="top-bar text-center">
+    📞 संपर्क: 9021543273 | ✉ email@grampanchayat.in
+</div>
+
+<!-- 🏛 Header -->
+<div class="header-section text-center">
+    <h2 class="fw-bold">🌾 ग्रामपंचायत कार्यालय</h2>
+    <p class="text-muted">आपले स्वागत आहे अधिकृत ग्रामपंचायत पोर्टल वर</p>
+</div>
+
+<!-- 🟢 Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+
+        <!-- Left Side -->
+        <a class="navbar-brand fw-bold" href="/">मुख्यपृष्ठ</a>
+
+        <!-- Center Links -->
+        <div>
+            <a class="nav-link d-inline text-white" href="/gallery/">गॅलरी</a>
+
+            <a class="nav-link d-inline text-white" href="/grievance/">तक्रार</a>
+
+            <a class="nav-link d-inline text-white" href="/certificate/">प्रमाणपत्र</a>
+        </div>
+
+        <!-- Right Side Admin Button -->
+        <div>
+            <a href="/admin/" class="btn btn-light btn-sm fw-bold">
+                🔐 Admin Login
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+<!-- 🔴 Breaking News -->
+<div class="marquee-bar">
+    <marquee>
+        {% for item in announcements %}
+            🔔 {{ item.title }} &nbsp;&nbsp;&nbsp;
+        {% empty %}
+            ग्रामपंचायत मध्ये आपले स्वागत आहे
+        {% endfor %}
+    </marquee>
+</div>
+
+<div class="container mt-5">
+
+    <!-- 📸 Image Slider -->
+    <div id="carouselExample" class="carousel slide mb-5 shadow" data-bs-ride="carousel">
+        <div class="carousel-inner rounded">
+
+            {% load static %}
+
+<div class="carousel-item active">
+    <img src="{% static 'grampanchayat/images/wakigram.png' %}"
+         class="d-block w-100"
+         style="height: 520px; object-fit: cover;"
+         alt="Wakigram Logo">
+</div>
+
+            <div class="carousel-item">
+                <img src="{% static 'grampanchayat/images/grampanchayat.png' %}"
+                     class="d-block w-100" height="420">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 📢 Announcements -->
+    <h4 class="section-title text-primary">📢 घोषणा</h4>
+    <div class="row">
+        {% for item in announcements %}
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm p-3">
+                <h5>{{ item.title }}</h5>
+                <p>{{ item.description }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <p>कोणतीही घोषणा उपलब्ध नाही</p>
+        {% endfor %}
+    </div>
+
+    <!-- 🏛 Yojana -->
+    <h4 class="section-title text-success mt-5">🏛 शासन योजना</h4>
+    <div class="row">
+        {% for item in yojanas %}
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm p-3">
+                <h5>{{ item.title }}</h5>
+                <p>{{ item.description }}</p>
+
+                {% if item.pdf %}
+                    <a href="{{ item.pdf.url }}" target="_blank" class="btn btn-primary btn-sm">
+                        PDF पहा
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p>कोणतीही योजना उपलब्ध नाही</p>
+        {% endfor %}
+    </div>
+
+    <!-- 🍚 Ration -->
+    <h4 class="section-title text-warning mt-5">🍚 रेशन वितरण</h4>
+    <div class="row">
+        {% for item in rations %}
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm p-3">
+                <h5>{{ item.title }}</h5>
+                <p>{{ item.description }}</p>
+                <strong>दिनांक: {{ item.date }}</strong>
+            </div>
+        </div>
+        {% empty %}
+        <p>रेशन नोटीस उपलब्ध नाही</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- ⚫ Footer -->
+<footer class="text-center">
+    <p>© 2026 ग्रामपंचायत कार्यालय | सर्व हक्क राखीव</p>
+    <p>गाव पत्ता: WAKI JADIM,KADIM आपले गाव, तालुका : KANNAD, जिल्हा : CH.SAMBHAJINAGAR</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

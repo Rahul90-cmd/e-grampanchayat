@@ -1,0 +1,15 @@
+<h3>📜 प्रमाणपत्र अर्ज</h3>
+<form method="POST">
+{% csrf_token %}
+<input name="name" placeholder="नाव" class="form-control mb-2">
+<input name="mobile" placeholder="मोबाइल" class="form-control mb-2">
+
+<select name="certificate_type" class="form-control mb-2">
+<option value="Birth">जन्म प्रमाणपत्र</option>
+<option value="Death">मृत्यू प्रमाणपत्र</option>
+</select>
+
+<textarea name="address" placeholder="पत्ता" class="form-control mb-2"></textarea>
+
+<button class="btn btn-primary">Generate PDF</button>
+</form>

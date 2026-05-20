@@ -1,0 +1,8 @@
+<h3>📝 तक्रार नोंदणी</h3>
+<form method="POST">
+{% csrf_token %}
+<input name="name" placeholder="नाव" class="form-control mb-2">
+<input name="mobile" placeholder="मोबाइल" class="form-control mb-2">
+<textarea name="message" placeholder="तक्रार" class="form-control mb-2"></textarea>
+<button class="btn btn-success">Submit</button>
+</form>

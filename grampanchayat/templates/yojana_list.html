@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        Yojana List
+        <a href="{% url 'yojana_add' %}" class="btn btn-light btn-sm float-end">Add Yojana</a>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr>
+                <th>Title</th>
+                <th>PDF</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for item in data %}
+            <tr>
+                <td>{{ item.title }}</td>
+                <td>
+                    {% if item.pdf %}
+                        <a href="{{ item.pdf.url }}" target="_blank">View</a>
+                    {% else %}
+                        No File
+                    {% endif %}
+                </td>
+                <td>
+                    {% if item.is_active %}
+                        Active
+                    {% else %}
+                        Hidden
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/yojana/delete/{{ item.id }}/" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No Yojana Added</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+{% endblock %}
